@@ -28,6 +28,10 @@ gh repo create <org>/<name> --template Fandhe-AI/template-skills --private
 3. **AGENTS.md の固有観点を書く** — 「リポジトリ固有の観点」章の差替枠を埋める
 4. **setup-repo-guards を適用する** — 組織標準の CI ガード一式
    （ai-review / 必須チェック集約ジョブ / branch protection ruleset）を導入する
+5. **main-red-notify の CI の ID を書き換える** — `.github/workflows/main-red-notify.yml` の
+   `if` と `workflow-id` には、このテンプレートの CI の ID を固定で書いている。ID はリポジトリごとに
+   異なり、書き換えないと通知が黙って動かない。既定ブランチに `ci.yml` が入った後に
+   `gh api repos/<org>/<name>/actions/workflows/ci.yml --jq .id` で ID を読み、両方を書き換える
 
 ## スキル一覧
 
