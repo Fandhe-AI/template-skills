@@ -32,6 +32,11 @@ gh repo create <org>/<name> --template Fandhe-AI/template-skills --private
    `if` と `workflow-id` には、このテンプレートの CI の ID を固定で書いている。ID はリポジトリごとに
    異なり、書き換えないと通知が黙って動かない。既定ブランチに `ci.yml` が入った後に
    `gh api repos/<org>/<name>/actions/workflows/ci.yml --jq .id` で ID を読み、両方を書き換える
+6. **ai-review の軽量ランナーの指定を見直す** — `.github/workflows/ai-review.yml` の
+   `post-feedback-runner: gha-light-public` と `gate-runner: gha-light-public` は、Fandhe-AI の public リポジトリ専用の
+   軽量ランナーを指す。ランナーグループの許可リストに入った public リポジトリでしか使えないため、private で作った場合や
+   許可リストに入れる前は、この 2 行を消す（ジョブがランナーを得られず待ち続ける）。public で使い続ける場合は、
+   PR の作成を `collaborators_only` にし、ランナーグループの許可リストへの追加を org の管理者に依頼する
 
 ## スキル一覧
 
