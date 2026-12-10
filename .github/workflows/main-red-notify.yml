@@ -33,8 +33,10 @@ jobs:
       github.event.workflow_run.event == 'push' &&
       github.event.workflow_run.head_branch == 'main' &&
       github.event.workflow_run.head_repository.full_name == github.repository
-    # public リポジトリのため GitHub ホステッド（ci.yml と同じ。gh は導入済み）
-    runs-on: ubuntu-latest
+    # 軽量ジョブのため軽量ランナーで動かす（gh は導入済み。条件は Fandhe-AI/actions の docs/runner-policy.md §3）。
+    # テンプレートなので可視性で切り替える式で書く（workflow_run のペイロードには repository があるため使える。
+    # schedule では使えない）。許可リスト外の public の派生では ubuntu-latest へ戻す（README 参照）
+    runs-on: ${{ github.event.repository.private && 'gha-light' || 'gha-light-public' }}
     timeout-minutes: 5
     # contents: read が無いと監視するブランチの ref を読めずに失敗する。PAT は使わない
     permissions:
