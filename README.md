@@ -32,11 +32,18 @@ gh repo create <org>/<name> --template Fandhe-AI/template-skills --private
    `if` と `workflow-id` には、このテンプレートの CI の ID を固定で書いている。ID はリポジトリごとに
    異なり、書き換えないと通知が黙って動かない。既定ブランチに `ci.yml` が入った後に
    `gh api repos/<org>/<name>/actions/workflows/ci.yml --jq .id` で ID を読み、両方を書き換える
-6. **ai-review の軽量ランナーの指定を見直す** — `.github/workflows/ai-review.yml` の
-   `post-feedback-runner: gha-light-public` と `gate-runner: gha-light-public` は、Fandhe-AI の public リポジトリ専用の
-   軽量ランナーを指す。ランナーグループの許可リストに入った public リポジトリでしか使えないため、private で作った場合や
-   許可リストに入れる前は、この 2 行を消す（ジョブがランナーを得られず待ち続ける）。public で使い続ける場合は、
-   PR の作成を `collaborators_only` にし、ランナーグループの許可リストへの追加を org の管理者に依頼する
+6. **軽量ランナーの指定を見直す** — `gha-light-public`（Fandhe-AI の public リポジトリ専用の軽量ランナー）と
+   `gha-light`（private 用の軽量ランナー）を指定している job が対象。`.github/workflows/ai-review.yml` の
+   `post-feedback-runner: gha-light-public` と `gate-runner: gha-light-public`、および `runs-on` に
+   `gha-light-public` / `gha-light`（`${{ github.event.repository.private && 'gha-light' || 'gha-light-public' }}` を含む）を書いた job
+   （規約は `.claude/rules/github-actions.md` の「runner 方針」）。ランナーグループの許可リストに入った public リポジトリと
+   Fandhe-AI の org 内でしか使えないため、org の外に作った場合や、許可リストに入れる前の public リポジトリでは、
+   ジョブがランナーを得られず待ち続ける。その場合は `ai-review.yml` の 2 行を消し、`runs-on` を `ubuntu-latest` へ戻す。
+   private で作った場合も `ai-review.yml` の 2 行（public 専用の `gha-light-public` 固定）は必ず消す
+   （ai-review のジョブがランナーを得られず待ち続ける。private では既定値が軽量ランナー `gha-light` に自動で切り替わる）。
+   `runs-on` の式は private なら `gha-light` になるのでそのままでよい
+   public で軽量ランナーを使い続けるなら、PR の作成を `collaborators_only` にし、ランナーグループの許可リストへの追加を
+   org の管理者に依頼する
 
 ## スキル一覧
 
