@@ -21,7 +21,10 @@ jobs:
   # 検証スクリプト本体は .github/scripts/check-skill-structure.sh に置く。
   structure:
     name: Skill structure check
-    runs-on: ubuntu-latest
+    # 軽量ジョブのため軽量ランナーで動かす（ホステッドの同時実行の枠を空ける。条件は Fandhe-AI/actions の
+    # docs/runner-policy.md §3）。テンプレートなので可視性で切り替える式で書く（private は gha-light、
+    # public は gha-light-public）。許可リスト外の public の派生では ubuntu-latest へ戻す（README 参照）
+    runs-on: ${{ github.event.repository.private && 'gha-light' || 'gha-light-public' }}
     # bash + grep のみの軽量ジョブ。hang 検知の保険として 5 分で打ち切る。
     timeout-minutes: 5
     permissions:

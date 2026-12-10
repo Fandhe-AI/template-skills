@@ -35,13 +35,13 @@ gh repo create <org>/<name> --template Fandhe-AI/template-skills --private
 6. **軽量ランナーの指定を見直す** — `gha-light-public`（Fandhe-AI の public リポジトリ専用の軽量ランナー）と
    `gha-light`（private 用の軽量ランナー）を指定している job が対象。`.github/workflows/ai-review.yml` の
    `post-feedback-runner: gha-light-public` と `gate-runner: gha-light-public`、および `runs-on` に
-   `gha-light-public` / `gha-light`（`${{ github.event.repository.private && 'gha-light' || 'gha-light-public' }}` を含む）を書いた job
-   （規約は `.claude/rules/github-actions.md` の「runner 方針」）。ランナーグループの許可リストに入った public リポジトリと
+   `${{ github.event.repository.private && 'gha-light' || 'gha-light-public' }}` を書いた job
+   （`ci.yml` の `structure` と `main-red-notify.yml` の `notify`。規約は `.claude/rules/github-actions.md` の「runner 方針」）。ランナーグループの許可リストに入った public リポジトリと
    Fandhe-AI の org 内でしか使えないため、org の外に作った場合や、許可リストに入れる前の public リポジトリでは、
    ジョブがランナーを得られず待ち続ける。その場合は `ai-review.yml` の 2 行を消し、`runs-on` を `ubuntu-latest` へ戻す。
    private で作った場合も `ai-review.yml` の 2 行（public 専用の `gha-light-public` 固定）は必ず消す
    （ai-review のジョブがランナーを得られず待ち続ける。private では既定値が軽量ランナー `gha-light` に自動で切り替わる）。
-   `runs-on` の式は private なら `gha-light` になるのでそのままでよい
+   `runs-on` の式は private なら `gha-light` になるのでそのままでよい。
    public で軽量ランナーを使い続けるなら、PR の作成を `collaborators_only` にし、ランナーグループの許可リストへの追加を
    org の管理者に依頼する
 
