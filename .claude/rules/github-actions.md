@@ -1,12 +1,25 @@
 ---
-description: .github/workflows/ を編集する際の方針。GitHub Actions のキャッシュ方針（容量 10 GB・効果の計測・保存は main の push のみ・キー設計・サイズ・計測コマンド・PR のチェックリスト）を定める。
+description: .github/workflows/ を編集する際の方針。runner 方針（public は GitHub ホステッド・軽量 job の gha-light-public 例外）と GitHub Actions のキャッシュ方針（容量 10 GB・効果の計測・保存は main の push のみ・キー設計・サイズ・計測コマンド・PR のチェックリスト）を定める。
 paths:
   - ".github/workflows/**"
 ---
 
 # GitHub Actions ルール
 
-`.github/workflows/` を編集するときの方針。現在はキャッシュ方針のみを定める。
+`.github/workflows/` を編集するときの方針。runner 方針とキャッシュ方針を定める。
+
+## runner 方針
+
+- public リポジトリは GitHub ホステッド（`ubuntu-latest`）を使う。新規ジョブで `runs-on: self-hosted` を書かない
+  （fork からの PR 経由で untrusted なコードが runner 上で実行され得るため）
+- 例外 1: ai-review の review ジョブは provider 専用の self-hosted runner を使う（`ai-review.yml` の wrapper が決める）
+- 例外 2: ai-review の gate / preflight / post_feedback は `gha-light-public`（wrapper の `post-feedback-runner`・`gate-runner`）可。承認済み 2026-12-09
+- 例外 3: 軽量の job（条件は Fandhe-AI/actions の `docs/runner-policy.md` §3）は `runs-on: gha-light-public` 可。承認済み 2026-12-10。
+  例外 1・2 とは別枠で、`self-hosted` などほかのセルフホストのラベルの禁止は残る。ビルド・テスト・Docker・sudo・apt や
+  `GITHUB_TOKEN` 以外の secrets を使う job、`schedule` で起動する job は対象外
+- 本リポジトリはテンプレートで private の派生リポジトリへ複製されうるため、例外 3 のラベルは可視性で切り替える式
+  `${{ github.event.repository.private && 'gha-light' || 'gha-light-public' }}` で書く（`schedule` には使えない）。
+  許可リスト外の public の派生では `ubuntu-latest` へ戻す（README「作成後にやること」を参照）
 
 ## キャッシュ方針
 
