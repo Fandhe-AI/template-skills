@@ -39,6 +39,9 @@ gh repo create <org>/<name> --template Fandhe-AI/template-skills --private
    （規約は `.claude/rules/github-actions.md` の「runner 方針」）。ランナーグループの許可リストに入った public リポジトリと
    Fandhe-AI の org 内でしか使えないため、org の外に作った場合や、許可リストに入れる前の public リポジトリでは、
    ジョブがランナーを得られず待ち続ける。その場合は `ai-review.yml` の 2 行を消し、`runs-on` を `ubuntu-latest` へ戻す。
+   private で作った場合も `ai-review.yml` の 2 行（public 専用の `gha-light-public` 固定）は必ず消す
+   （ai-review のジョブがランナーを得られず待ち続ける。private では既定値が軽量ランナー `gha-light` に自動で切り替わる）。
+   `runs-on` の式は private なら `gha-light` になるのでそのままでよい
    public で軽量ランナーを使い続けるなら、PR の作成を `collaborators_only` にし、ランナーグループの許可リストへの追加を
    org の管理者に依頼する
 
