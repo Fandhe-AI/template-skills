@@ -18,6 +18,12 @@ skills/                               -- スキル本体（各ディレクトリ
   sample-skill/                       -- テンプレート同梱のサンプルスキル（利用時に置換する）
     SKILL.md
     tests/                            -- node:test 回帰テスト（CI の skill-tests ジョブ用の最小テスト）
+.github/
+  scripts/
+    check-skill-structure.sh          -- スキル構造検証（frontmatter・name 一致・symlink・lock の JSON）
+    check-tool-neutral.sh             -- 6 ツール中立の静的検査（検出語・sandbox 節・cwd 相対の同梱スクリプトパス。--strict で違反があれば exit 1）
+    test_check_tool_neutral.py        -- check-tool-neutral.sh の回帰テスト（標準ライブラリの unittest・SKILL_DIR 正規形のフェンスも実行）
+  tool-neutral-exclude.txt            -- 静的検査から外すスキル名（既定は空）
 .claude/
   agents/
     research/
@@ -47,6 +53,7 @@ skills/                               -- スキル本体（各ディレクトリ
     verification.md                   -- 完了ゲート規約（証拠なき完了宣言の禁止・5段階検証）
     debugging.md                      -- 根本原因デバッグ規約（修正前の原因調査・3回失敗でエスカレーション）
     code-comment-style.md             -- コード内コメント・ドキュメンテーションコメント規約
+    tool-neutral-skills.md            -- 6 ツール中立のスキル本文規約（委譲・確認・引数・sandbox 節・同梱スクリプトは SKILL_DIR から実行・静的検査）
     github-actions.md                 -- .github/workflows/ 編集規約（runner 方針・GitHub Actions のキャッシュ方針）
   skills/
     sample-skill                      -- ../../skills/sample-skill への symlink
@@ -127,6 +134,7 @@ main の役割は **対話・計画・委譲・報告** に徹する。token を
 | `verification.md` | 副作用を伴う全スキル・Agent | 完了ゲート（証拠なき完了宣言の禁止・5段階検証） |
 | `debugging.md` | 実装系スキル / sub-investigator | 根本原因デバッグ（修正前の原因調査・3回失敗でエスカレーション） |
 | `code-comment-style.md` | 実装系スキル / 全 author Agent | コード内コメント・ドキュメンテーションコメント規約（役割・境界・文脈） |
+| `tool-neutral-skills.md` | skill-author / skill-reviewer / `skills/` を編集する全作業 | 6 ツール（Claude Code / Codex / OpenCode / Hermes Agent / Gemini CLI / Muse Code）中立の書き方（委譲・確認と承認・引数・sandbox 節・同梱スクリプトは読み込んだ SKILL.md の場所〔`SKILL_DIR`〕から実行）。`.github/scripts/check-tool-neutral.sh --strict` による静的検査 |
 | `github-actions.md` | `.github/workflows/` 編集時 | runner 方針（public は GitHub ホステッド・軽量 job の `gha-light-public` 例外）と GitHub Actions のキャッシュ方針（容量 10 GB・効果の計測・保存は main の push のみ・キー設計） |
 
 ## Current Skills (1)
