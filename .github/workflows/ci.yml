@@ -39,6 +39,11 @@ jobs:
       - name: Validate skill structure
         run: bash .github/scripts/check-skill-structure.sh
 
+      - name: Check tool neutrality
+        # 6 ツール中立の静的検査（検出語・sandbox 節・cwd 相対の同梱スクリプトパス）。
+        # 違反か欠落が 1 件でもあれば exit 1。除外は .github/tool-neutral-exclude.txt（既定は空）
+        run: bash .github/scripts/check-tool-neutral.sh --strict
+
   # --------------------------------------------------
   # skill-tests（各スキルの node:test 回帰テスト）
   # --------------------------------------------------
@@ -75,6 +80,11 @@ jobs:
         run: |
           shopt -s globstar failglob
           node --test skills/*/tests/**/*.test.mjs
+
+      - name: Run tool-neutral checker tests
+        # check-tool-neutral.sh の回帰テスト（標準ライブラリの unittest のみ・追加依存なし）。
+        # 検査が「検出できること」を固定する。新しい job を足さないよう skill-tests の step にしている
+        run: python3 .github/scripts/test_check_tool_neutral.py
 
   # --------------------------------------------------
   # lint-docs（ドキュメント／設定ファイル系 lint）
