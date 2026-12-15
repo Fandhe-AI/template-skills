@@ -153,6 +153,8 @@ Anthropic 公式ドキュメントを直接参照する。
 （制約・禁止事項・エッジケース）
 ```
 
+SKILL.md は「概要＋参照索引」にとどめる。上限 30 KB・目標 20 KB・500 行以下で、詳細は `references/<主題>.md`（1 ファイル 30 KB 以内）へ分ける（`./context-budget.md`）。
+
 `## 検証` は**準必須**セクションとして扱う。スキルが自動実行・生成・修正を行う場合は「どのコマンドで・何を確認すれば完了とみなせるか」を必ず記載する。詳細は `./verification.md` を参照。
 
 ### 推奨任意セクション
@@ -223,5 +225,6 @@ SKILL.md を作成・編集した後、以下を確認する（詳細は `./secu
 | `./security.md` | セキュリティ self-check の詳細基準 |
 | `./conventional-commits.md` | コミット・PR 生成スキルの記述規約 |
 | `./japanese-style.md` | 日本語出力スタイルガイド |
+| `./context-budget.md` | SKILL.md・references のサイズ予算と「概要＋参照索引」の書き方 |
 | `./tool-neutral-skills.md` | スキル本文の 6 ツール中立の書き方・静的検査の検出語 |
 | `./reference-template.md` | reference 型スキルの書式規約 |

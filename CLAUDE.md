@@ -55,6 +55,9 @@ skills/                               -- スキル本体（各ディレクトリ
     code-comment-style.md             -- コード内コメント・ドキュメンテーションコメント規約
     tool-neutral-skills.md            -- 6 ツール中立のスキル本文規約（委譲・確認・引数・sandbox 節・同梱スクリプトは SKILL_DIR から実行・静的検査）
     github-actions.md                 -- .github/workflows/ 編集規約（runner 方針・GitHub Actions のキャッシュ方針）
+    context-budget.md                 -- context を増やさない予算規約（SKILL.md・CLAUDE.md・rules・MEMORY のサイズ）
+docs/
+  context-budget.md                   -- context 予算の根拠・雛形・sample-skill 置換時の注意
   skills/
     sample-skill                      -- ../../skills/sample-skill への symlink
   settings.json                       -- hooks 設定（SessionStart リマインダー）
@@ -135,6 +138,7 @@ main の役割は **対話・計画・委譲・報告** に徹する。token を
 | `debugging.md` | 実装系スキル / sub-investigator | 根本原因デバッグ（修正前の原因調査・3回失敗でエスカレーション） |
 | `code-comment-style.md` | 実装系スキル / 全 author Agent | コード内コメント・ドキュメンテーションコメント規約（役割・境界・文脈） |
 | `tool-neutral-skills.md` | skill-author / skill-reviewer / `skills/` を編集する全作業 | 6 ツール（Claude Code / Codex / OpenCode / Hermes Agent / Gemini CLI / Muse Code）中立の書き方（委譲・確認と承認・引数・sandbox 節・同梱スクリプトは読み込んだ SKILL.md の場所〔`SKILL_DIR`〕から実行）。`.github/scripts/check-tool-neutral.sh --strict` による静的検査 |
+| `context-budget.md` | 全作業（常時ロード） | context の予算（SKILL.md 30 KB・CLAUDE.md 20 KB・paths 無し rules 1 本 5 KB 等）と書き方。詳細は `docs/context-budget.md` |
 | `github-actions.md` | `.github/workflows/` 編集時 | runner 方針（public は GitHub ホステッド・軽量 job の `gha-light-public` 例外）と GitHub Actions のキャッシュ方針（容量 10 GB・効果の計測・保存は main の push のみ・キー設計） |
 
 ## Current Skills (1)
