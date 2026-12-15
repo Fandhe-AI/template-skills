@@ -56,12 +56,12 @@ skills/                               -- スキル本体（各ディレクトリ
     tool-neutral-skills.md            -- 6 ツール中立のスキル本文規約（委譲・確認・引数・sandbox 節・同梱スクリプトは SKILL_DIR から実行・静的検査）
     github-actions.md                 -- .github/workflows/ 編集規約（runner 方針・GitHub Actions のキャッシュ方針）
     context-budget.md                 -- context を増やさない予算規約（SKILL.md・CLAUDE.md・rules・MEMORY のサイズ）
-docs/
-  context-budget.md                   -- context 予算の根拠・雛形・sample-skill 置換時の注意
   skills/
     sample-skill                      -- ../../skills/sample-skill への symlink
   settings.json                       -- hooks 設定（SessionStart リマインダー）
   settings.local.json                 -- ローカル権限設定（git 管理対象外）
+docs/
+  context-budget.md                   -- context 予算の根拠・雛形・sample-skill 置換時の注意
 skills-lock.json                      -- vendored スキルの台帳（初期状態は空）
 AGENTS.md                             -- レビュー観点集（ai-review が参照）
 ```

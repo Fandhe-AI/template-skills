@@ -22,7 +22,7 @@
 
 - 新しい SKILL.md は sample-skill と同程度の「概要＋手順の骨格」で書き始める。詳細が増えたら SKILL.md へ足さず `references/<主題>.md` を作る。
 - `create-skill` で scaffold した場合も、生成された SKILL.md が予算内かを `wc -c skills/<name>/SKILL.md` で確かめる。
-- `CLAUDE.md` の Overview・Current Skills の差替枠は要約で埋める。スキルごとの詳細は SKILL.md か `docs/` に置き、CLAUDE.md へ転記しない。スキルが増えてツリーが肥大したら、詳細を `docs/repo-structure-details.md` へ移し、CLAUDE.md のツリーは 1 行要約に保つ。
+- `CLAUDE.md` の Overview・Current Skills の差替枠は要約で埋める。スキルごとの詳細は SKILL.md か `docs/` に置き、CLAUDE.md へ転記しない。スキルが増えてツリーが肥大したら、詳細を `docs/repo-structure-details.md` へ移し、CLAUDE.md のツリーは 1 項目 1〜2 行の要約に保つ。
 - 新しい rule を足すときは、特定パスの作業でしか要らないなら `paths:` を付ける。`paths:` 無しで足すなら 5 KB 以下にし、合計 30 KB を超えないか確かめる。
 - ルールの追加・編集のたびに、`wc -c CLAUDE.md .claude/rules/*.md` で予算内かを確かめる。
 
