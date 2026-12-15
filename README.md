@@ -22,7 +22,9 @@ gh repo create <org>/<name> --template Fandhe-AI/template-skills --private
 ### 2. 作成後にやること
 
 1. **sample-skill を置換する** — `skills/sample-skill/` を削除し、実スキルを追加する
-   （`create-skill` スキルで scaffold・symlink・ドキュメント更新まで自動化できる）
+   （`create-skill` スキルで scaffold・symlink・ドキュメント更新まで自動化できる）。
+   SKILL.md は概要と参照索引にとどめ、詳細は `references/<主題>.md` へ分ける
+   （サイズ予算は `.claude/rules/context-budget.md`・`docs/context-budget.md`）
 2. **Overview を差し替える** — 本 README の見出し・冒頭説明と、`CLAUDE.md` の
    Overview / Current Skills の差替枠（`<このリポの概要を書く>` 等）を実内容へ更新する
 3. **AGENTS.md の固有観点を書く** — 「リポジトリ固有の観点」章の差替枠を埋める
