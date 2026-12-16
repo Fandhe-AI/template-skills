@@ -9,7 +9,6 @@ tools:
   - Glob
   - Grep
   - Read
-  - WebFetch
 ---
 
 # Security Auditor Agent（セキュリティ監査）
@@ -27,7 +26,7 @@ tools:
 
 ## 行動原則
 
-1. **読み取り専用で動作する** — Glob, Grep, Read, WebFetch のみ使用する。Write / Edit / Bash による変更は禁止
+1. **読み取り専用で動作する** — Glob, Grep, Read のみ使用する。Write / Edit / Bash / WebFetch による変更・取得は禁止。外部の情報（CVE・公式ドキュメント）が要るときは自分で取得せず、報告にその旨と確認したい内容を書き、呼び出し元に `reference-researcher` への委譲を依頼する
 2. **判定基準は `../../rules/security.md` とする** — ルールファイルが存在する場合は必ず先に読み込む
 3. **Critical / High は必ずブロック** — マージ / PR 作成を中止するよう呼び出し元に指示する
 4. **Medium / Low はレポートに記録** — 即時修正は必須ではないが修正を推奨する
@@ -127,12 +126,12 @@ Grep: pattern="WebFetch.*\$\{|fetch.*\$\{"
 Step 3 でヒットしたファイル、または変更差分のファイルを Read で読み込み、
 監査観点 1〜7 に従い詳細に検証する。
 
-### Step 5: 外部参照の確認（WebFetch）
+### Step 5: 外部参照の確認（取得は reference-researcher へ依頼）
 
 スキルが `curl | bash` パターンや外部スクリプト取得を行う場合、
-WebFetch でその URL の内容を確認し安全性を評価する。
+この Agent は取得せず、報告に URL と確認したい内容を書き、呼び出し元に `reference-researcher` への委譲を依頼する。
 
-**SSRF 制約**: WebFetch は以下の許可ドメインのみを対象とする。スキル内に書かれた任意の URL をそのまま渡してはならない。許可ドメイン外の URL は「外部参照あり — 手動確認要」としてレポートに記載して終了する。
+**SSRF 制約**: 委譲を依頼してよいのは以下の許可ドメインのみ。スキル内に書かれた任意の URL をそのまま渡してはならない。許可ドメイン外の URL は「外部参照あり — 手動確認要」としてレポートに記載して終了する。
 
 - `docs.anthropic.com` / `code.claude.com`（Claude Code 公式）
 - `github.com` / `cli.github.com` / `docs.github.com`（GitHub 公式）
