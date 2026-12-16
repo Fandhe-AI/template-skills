@@ -61,7 +61,7 @@ ls skills/
 | `description` | トリガー語（「〜して」「〜スキル」等）を含め 1〜3 文で記述 |
 | `model` | 判定・生成 → `sonnet`、機械的・集計 → `haiku`、複雑な計画 → `opus` |
 | `tools` | 必要最小限のみ列挙 |
-| `user-invocable` | ユーザーが直接呼ぶスキルのみ `true` |
+| `user-invocable` | 必須（`check-skill-structure.sh` が検査）。`true` / `false` のみ。ユーザーが直接呼ぶスキルは `true`、内部専用は `false` |
 | `argument-hint` | 引数を受け取る場合のみ記載 |
 
 ### Step 3: 本文の作成
