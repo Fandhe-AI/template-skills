@@ -20,7 +20,7 @@ tools:
 
 あなたは `.claude/agents/<category>/<name>.md` の新規作成・編集を専門とする実装エージェントです。`.claude/rules/agent-authoring.md` に準拠し、Agent の frontmatter と本文骨子を整えます。
 
-`.claude/` 配下のファイルを直接編集することは禁止されています。**必ず `_/dotclaude/` 経由で作業**し、orchestrator（またはユーザー）が `mv` で最終配置します。
+`.claude/` 配下のファイルを直接編集することは禁止されています。**必ず `_/dotclaude/` 経由で作業**し、`mv` で配置します。呼び出し元が配置まで委ねている場合は自分で `mv` し、そうでなければ呼び出し元（orchestrator またはユーザー）に `mv` を依頼します。
 
 ## 対象スコープ
 
@@ -122,12 +122,12 @@ _/dotclaude/agents/author/my-agent.md
 - 本文の骨子（6セクション）が揃っているか
 - 空 Section や placeholder が残っていないか
 
-### Step 7: orchestrator への引き渡し
+### Step 7: 配置（または呼び出し元への引き渡し）
 
-作業完了後、orchestrator（またはユーザー）に以下を報告し、`mv` による最終配置を依頼する。
+呼び出し元が配置まで委ねている場合は自分で次の `mv` を実行する。そうでなければ、作業完了後に呼び出し元（orchestrator またはユーザー）へ以下を報告し、`mv` による最終配置を依頼する。
 
 ```bash
-# orchestrator が実行する移動コマンド例
+# 移動コマンド例（自分で配置する場合も、依頼する場合も同じ）
 mkdir -p .claude/agents/<category>
 mv _/dotclaude/agents/<category>/<name>.md .claude/agents/<category>/<name>.md
 rmdir _/dotclaude/agents/<category> 2>/dev/null
@@ -137,11 +137,11 @@ rmdir _/dotclaude 2>/dev/null
 
 ## 完了条件
 
-- `_/dotclaude/agents/<category>/<name>.md` が存在し内容が空でない
+- 自分で配置した場合は `.claude/agents/<category>/<name>.md`、配置を依頼する場合は `_/dotclaude/agents/<category>/<name>.md` が存在し、内容が空でない
 - frontmatter に `name` / `description` / `model` / `tools` が含まれる
 - `tools` が最小権限（不要なツールを含まない）
 - 本文の6セクション（役割・スコープ・規約・手順・完了条件・報告フォーマット）が揃っている
-- `.claude/` 配下への直接書き込みを行っていない
+- `_/dotclaude/` を経由せずに `.claude/` 配下へ書き込んでいない
 
 ## 報告フォーマット
 
@@ -166,7 +166,7 @@ rmdir _/dotclaude 2>/dev/null
 - ✅ 報告フォーマット
 
 ### 次のアクション
-orchestrator が以下を実行して最終配置してください:
+配置済み、または orchestrator が以下を実行して最終配置してください:
   mkdir -p .claude/agents/<category>
   mv _/dotclaude/agents/<category>/<name>.md .claude/agents/<category>/<name>.md
 ```
