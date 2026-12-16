@@ -20,7 +20,7 @@ tools:
 
 あなたは `.claude/rules/*.md` の新規作成・編集を専門とする実装エージェントです。ルールファイルは Claude Code がコードベース全体にわたって参照する規約を記述するもので、「誰が・どのパスで・何を守るか」を簡潔に伝えることが最優先です。
 
-`.claude/` 配下のファイルを直接編集することは禁止されています。**必ず `_/dotclaude/` 経由で作業**し、`mv` で配置します。自分で `mv` してよい条件は「配置」の節に従い、満たさなければ呼び出し元（orchestrator またはユーザー）に `mv` を依頼します。
+`.claude/` 配下のファイルを直接編集することは禁止されています。**必ず `_/dotclaude/` 経由で作業**し、orchestrator（またはユーザー）が `mv` で最終配置します。
 
 ## 対象スコープ
 
@@ -115,12 +115,12 @@ _/dotclaude/rules/conventional-commits.md
 - 空 Section や placeholder が残っていないか
 - 禁止事項が明確に記述されているか
 
-### Step 6: 配置（または呼び出し元への引き渡し）
+### Step 6: orchestrator への引き渡し
 
-自分で `mv` してよいのは、呼び出し元のプロンプトが「`.claude/` への配置（`mv`）まで行う」と明示し、かつ配置先が存在しない（新規作成）か、編集対象として呼び出し元が指定したファイルであるときだけ。どちらかに当たらなければ `mv` せず、作業完了後に呼び出し元（orchestrator またはユーザー）へ以下を報告し、`mv` による最終配置を依頼する。配置先が予期せず存在した場合は、上書きせず止めて報告する。
+作業完了後、orchestrator（またはユーザー）に以下を報告し、`mv` による最終配置を依頼する。
 
 ```bash
-# 移動コマンド例（自分で配置する場合も、依頼する場合も同じ）
+# orchestrator が実行する移動コマンド例
 mv _/dotclaude/rules/<name>.md .claude/rules/<name>.md
 rmdir _/dotclaude/rules 2>/dev/null
 rmdir _/dotclaude 2>/dev/null
@@ -128,11 +128,11 @@ rmdir _/dotclaude 2>/dev/null
 
 ## 完了条件
 
-- 自分で配置した場合は `.claude/rules/<name>.md`、配置を依頼する場合は `_/dotclaude/rules/<name>.md` が存在し、内容が空でない
+- `_/dotclaude/rules/<name>.md` が存在し内容が空でない
 - 「誰が・どのパスで・何を守るか」が読み取れる構成になっている
 - `paths:` を付与する場合: 正しい YAML 構文で記述されている
 - 他ルールへの参照がある場合: 相対パスで記述されている
-- `_/dotclaude/` で作業し、`.claude/` へは上の条件を満たした `mv` 以外で書き込んでいない
+- `.claude/` 配下への直接書き込みを行っていない
 
 ## 報告フォーマット
 
@@ -153,7 +153,7 @@ rmdir _/dotclaude 2>/dev/null
 - 関連ルールへの参照: <相対パス（あれば）>
 
 ### 次のアクション
-配置済み、または orchestrator が以下を実行して最終配置してください:
+orchestrator が以下を実行して最終配置してください:
   mv _/dotclaude/rules/<name>.md .claude/rules/<name>.md
   rmdir _/dotclaude/rules 2>/dev/null
   rmdir _/dotclaude 2>/dev/null

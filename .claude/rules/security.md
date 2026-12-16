@@ -30,7 +30,7 @@ applies_to: create-pr, implement-issue, implement-review, implement-review-pr, s
 - 認証情報を埋め込んだ接続文字列（`scheme://user:pass@host`）・JWT
 - 構造化ファイル（`config.yml`・`settings.json`・`*.tf`・k8s manifest 等）に直接書かれた実値
 
-検出コマンド例・自己テスト・目視レビューの規定（パターンが何も検出しなくても追加行を目視する・検出器の出力に値を載せない・grep の終了コード 2 以上は検査失敗として中止する）は、検出を実行する前に `../../docs/rules/security/secret-detection.md` を読む。
+検出コマンド例・自己テスト・目視レビューの規定（パターンが何も検出しなくても追加行を目視する・検出器の出力に値を載せない・grep の終了コード 2 以上は検査失敗として中止する）は、検出を実行する前に必ず `../../docs/rules/security/secret-detection.md` を読む（必須の前提。読まずに検出を実行しない）。
 
 発見した場合は**コミット・PR 作成を中止**し、ユーザーに警告する。
 
