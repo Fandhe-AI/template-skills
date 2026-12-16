@@ -14,7 +14,7 @@
 | `paths:` 無しの rules | 1 本 5 KB 以下・合計 30 KB 以下 |
 | MEMORY.md | 合計 12 KB 以下・1 行 150 字以内 |
 
-テンプレート同梱の `paths:` 無しの rules は、1 本 5 KB 以下・合計 30 KB 以下に収めてある。`security.md` は検出コマンド例と悪い例・良い例を `docs/rules/security/` へ移した。超過が出たら、そのファイルを触る PR で、`paths:` を付ける・節を `docs/` や references へ移す・要約にする、のいずれかで予算へ寄せる。
+テンプレート同梱の `paths:` 無しの rules は、1 本 5 KB 以下・合計 30 KB 以下に収めてある。超過が出たら、そのファイルを触る PR で、`paths:` を付ける・節を `docs/` や references へ移す・要約にする、のいずれかで予算へ寄せる。
 
 ## sample-skill を置き換えるときに守ること
 
