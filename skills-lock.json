@@ -1,4 +1,17 @@
 {
   "version": 1,
-  "skills": {}
+  "skills": {
+    "dev-principles": {
+      "source": "Fandhe-AI/agent-cli-skills",
+      "sourceType": "github",
+      "skillPath": "skills/dev-principles/SKILL.md",
+      "computedHash": "db2cf7ae80360dedb3ee2402f1d86e16e8239d86d6c229d2e0c669059805f203"
+    },
+    "manage-worktrees": {
+      "source": "Fandhe-AI/agent-cli-skills",
+      "sourceType": "github",
+      "skillPath": "skills/manage-worktrees/SKILL.md",
+      "computedHash": "2afc838fd9278e28c1f0a59a07d939137da470d3d3ec46175940604f3231e033"
+    }
+  }
 }

@@ -56,13 +56,17 @@ skills/                               -- スキル本体（各ディレクトリ
     tool-neutral-skills.md            -- 6 ツール中立のスキル本文規約（委譲・確認・引数・sandbox 節・同梱スクリプトは SKILL_DIR から実行・静的検査）
     github-actions.md                 -- .github/workflows/ 編集規約（runner 方針・GitHub Actions のキャッシュ方針）
     context-budget.md                 -- context を増やさない予算規約（SKILL.md・CLAUDE.md・rules・MEMORY のサイズ）
+    worktree.md                       -- worktree 運用規約
   skills/
+    dev-principles                    -- ../../.agents/skills/dev-principles への symlink
+    manage-worktrees                  -- ../../.agents/skills/manage-worktrees への symlink
     sample-skill                      -- ../../skills/sample-skill への symlink
   settings.json                       -- hooks 設定（SessionStart リマインダー）
   settings.local.json                 -- ローカル権限設定（git 管理対象外）
 docs/
   context-budget.md                   -- context 予算の根拠・雛形・sample-skill 置換時の注意
-skills-lock.json                      -- vendored スキルの台帳（初期状態は空）
+.agents/skills/                       -- vendored スキルの実体
+skills-lock.json                      -- vendored スキルの台帳
 AGENTS.md                             -- レビュー観点集（ai-review が参照）
 ```
 
@@ -77,19 +81,7 @@ main の役割は **対話・計画・委譲・報告** に徹する。token を
 | `_/`・`docs/`・`.claude/` の**閲覧のみ** | 調査・設計モード | `.claude/rules/delegation.md` |
 | `skills/`・`.claude/agents/`・`.claude/rules/`・`CLAUDE.md` の**作成・編集** | 作成・編集モード | `.claude/rules/delegation-impl.md` |
 
-### model 配分戦略
-
-| 用途 | model |
-|------|-------|
-| 判定・生成（スキル著作・レビュー・調査） | Sonnet |
-| 機械的・集計処理（frontmatter lint・ドキュメント更新） | Haiku |
-| 複雑な計画立案 | Opus |
-
-### 並列化
-
-独立タスクは**同一メッセージ内で複数 Agent を起動**して並列実行する。依存関係がある場合のみ逐次実行。
-
-例: 「skill-explorer で横断調査」と「reference-researcher で外部仕様確認」は並列起動可。
+model 配分戦略と並列化は `docs/claude-md-details.md` を読む。
 
 ## Sub-agents
 
@@ -140,6 +132,7 @@ main の役割は **対話・計画・委譲・報告** に徹する。token を
 | `tool-neutral-skills.md` | skill-author / skill-reviewer / `skills/` を編集する全作業 | 6 ツール（Claude Code / Codex / OpenCode / Hermes Agent / Gemini CLI / Muse Code）中立の書き方（委譲・確認と承認・引数・sandbox 節・同梱スクリプトは読み込んだ SKILL.md の場所〔`SKILL_DIR`〕から実行）。`.github/scripts/check-tool-neutral.sh --strict` による静的検査 |
 | `context-budget.md` | 全作業（常時ロード） | context の予算と消費を最小にする原則（SKILL.md 30 KB・CLAUDE.md 20 KB・paths 無し rules 1 本 5 KB 等）と書き方。詳細は `docs/context-budget.md` |
 | `github-actions.md` | `.github/workflows/` 編集時 | runner 方針（public は GitHub ホステッド・軽量 job の `gha-light-public` 例外）と GitHub Actions のキャッシュ方針（容量 10 GB・効果の計測・保存は main の push のみ・キー設計） |
+| `worktree.md` | worktree を操作する全作業 | worktree を作成・削除・棚卸しする前に必ず読む（`paths:` 付き。置き場は `_/worktrees/`、操作は `manage-worktrees`） |
 
 ## Current Skills (1)
 
@@ -149,7 +142,11 @@ main の役割は **対話・計画・委譲・報告** に徹する。token を
 |--------|------|
 | sample-skill | テンプレート同梱のサンプルスキル。新スキル作成時の雛形（利用時に置換する） |
 
+vendored スキル（`.agents/skills/`。上の件数に含めない）: manage-worktrees, dev-principles
+
 ## Conventions
+
+- 開発原則: 設計・実装・レビュー・デバッグで判断に迷ったら、`dev-principles` の索引から場面に合う原則を選び、`references/<群>.md` の該当節だけを読む（本書と rules の規約が優先）
 
 ### Conventional Commits
 
@@ -175,26 +172,7 @@ implement-issue（導入している場合）は計画作成後にユーザー�
 
 全スキルの出力・レポートは日本語で記述する。
 
-## hooks（settings.json）
-
-`.claude/settings.json` に SessionStart hook を設定する。セッション開始時に以下のリマインダーを echo で出力する:
-
-- 日本語でやりとりする
-- 作業は subagent へ委譲し main の token 消費を抑える（delegation.md / delegation-impl.md）
-- `.claude/` 配下の編集は `_/dotclaude/` 経由（dotclaude-via-temp）
-- Conventional Commits 厳守（`--no-verify` 禁止）
-- implement-issue は計画承認後に実装
-
-## Skill Anatomy
-
-各スキルは `skills/<name>/SKILL.md` に YAML frontmatter + 手順を記述する。`.claude/skills/` からシンボリックリンクで参照される。
-
-```yaml
----
-name: <skill-name>
-description: <one-line description>
----
-```
+hooks の内容とスキルの構成（Skill Anatomy）は `docs/claude-md-details.md` を読む。
 
 ## Adding a New Skill
 
