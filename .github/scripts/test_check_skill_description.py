@@ -73,6 +73,8 @@ class CheckText(unittest.TestCase):
             self.assert_ok(skill(f"description: {value}"), 5)
         self.assert_ok(skill("description: 'it''s'"), 4)
         self.assert_ok(skill('description: "a \\"b\\" #c" # note'), 8)
+        self.assert_ok(skill('description: "a"\t# note'), 1)
+        self.assert_ok(skill("description: 'a' \t# note"), 1)
         self.assert_ok(skill("description: C#"), 2)
         self.assert_ng(skill("description: " + "a" * 401), "401 字")
         self.assert_ok(skill().replace("\n", "\r\n"), 2)

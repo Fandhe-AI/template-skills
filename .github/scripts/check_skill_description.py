@@ -132,9 +132,9 @@ def parse_one_line(value):
     """1 行形式の値を読む。"""
     if value[:1] in ("'", '"'):
         if value[0] == "'":
-            match = re.fullmatch(r"'((?:[^']|'')*)'(?: +#.*)?", value)
+            match = re.fullmatch(r"'((?:[^']|'')*)'(?:[ \t]+#.*)?", value)
         else:
-            match = re.fullmatch(r'"((?:[^"\\]|\\["\\])*)"(?: +#.*)?', value)
+            match = re.fullmatch(r'"((?:[^"\\]|\\["\\])*)"(?:[ \t]+#.*)?', value)
         if not match:
             raise Unreadable("description のクォートを解釈できない（1 行で閉じる。エスケープは \\\\ と \\\" だけ）")
         body = match.group(1)

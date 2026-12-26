@@ -66,6 +66,7 @@ skills/                               -- スキル本体（各ディレクトリ
   settings.local.json                 -- ローカル権限設定（git 管理対象外）
 docs/
   context-budget.md                   -- context 予算の根拠・雛形・sample-skill 置換時の注意
+  rules/                              -- rules から移した詳細・例
 .agents/skills/                       -- vendored スキルの実体
 skills-lock.json                      -- vendored スキルの台帳
 AGENTS.md                             -- レビュー観点集（ai-review が参照）
