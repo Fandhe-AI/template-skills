@@ -119,6 +119,7 @@ class CheckText(unittest.TestCase):
             'description: "a\\nb"',
             'description: "a" b',
             "description: [a]",
+            "description: :a",
             "description: -\ta",
             "description: ?\ta",
             "description: &x a",
@@ -141,7 +142,10 @@ class CheckText(unittest.TestCase):
 
         for value in ("sonnet", "[Bash, Read, Write]", "[]", '"<a> [--b \\"c\\"]"', "'a: b'", "a # note", "a:b"):
             self.assertEqual(errors(value), [], value)
-        for value in ('"abc', "'abc", "[a", "[a] [b]", "a: b", "a:", "- a", "{a}", ">", "|", '"a" b'):
+        for value in ('"a\\n\\u3042\\x41\\/"', "[a, b,]", "[ a b ]"):
+            self.assertEqual(errors(value), [], value)
+        for value in ('"a\\q"', '"\\x4"', "[,]", "[a,,b]", "[- a]", "[*a]", ":a",
+                      '"abc', "'abc", "[a", "[a] [b]", "a: b", "a:", "- a", "{a}", ">", "|", '"a" b'):
             self.assertTrue(errors(value), value)
 
 

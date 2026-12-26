@@ -55,6 +55,13 @@ NON_STRING_RE = re.compile(
 )
 
 
+# YAML の "..." で使えるエスケープ
+ESCAPE = r"""\\(?:[0abt\tnvfre "/\\N_LP]|x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|U000[0-9a-fA-F]{5})"""
+# 入れ子・クォート・':' の無い [a, b]。空の要素と記号で始まる要素は不可
+FLOW_ITEM = r"""[^\[\]{}"'#:, \t\-?&*!|>%@`][^\[\]{}"'#:,]*"""
+FLOW_LIST = rf"\[[ \t]*(?:{FLOW_ITEM}(?:,[ \t]*{FLOW_ITEM})*(?:,[ \t]*)?)?\]"
+
+
 class Unreadable(Exception):
     """解釈できない frontmatter。"""
 
@@ -105,16 +112,16 @@ def check_other_value(key, value):
         raise Unreadable(f"'{key}' の値は 1 行で書く")
     comment = r"(?:[ \t]+#.*)?"
     if value[0] == '"':
-        ok = re.fullmatch(r'"(?:[^"\\]|\\.)*"' + comment, value)
+        ok = re.fullmatch(f'"(?:[^"\\\\]|{ESCAPE})*"' + comment, value)
     elif value[0] == "'":
         ok = re.fullmatch(r"'(?:[^']|'')*'" + comment, value)
     elif value[0] == "[":
-        ok = re.fullmatch(r"\[[^\[\]{}\"'#:]*\]" + comment, value)
+        ok = re.fullmatch(FLOW_LIST + comment, value)
     else:
         plain = re.split(r"[ \t]#", value, maxsplit=1)[0]
         ok = not (
             re.search(r":(?:[ \t]|$)", plain)
-            or plain[:1] in tuple("#]{}&*!%@`,")
+            or plain[:1] in tuple("#]{}&*!%@`,:")
             or re.match(r"[-?](?:[ \t]|$)", plain)
         )
     if not ok:
@@ -138,7 +145,7 @@ def parse_one_line(value):
         raise Unreadable("description の '#' 以降が YAML のコメントになり消える（ブロックスカラー > を使う）")
     if re.search(r":(?:[ \t]|$)", value):
         raise Unreadable("description のクォートなしの値に ': ' がある（ブロックスカラー > を使う）")
-    if value[:1] in tuple("[]{}&*!|>%@`,") or re.match(r"[-?](?:[ \t]|$)", value):
+    if value[:1] in tuple("[]{}&*!|>%@`,:") or re.match(r"[-?](?:[ \t]|$)", value):
         raise Unreadable("description の先頭の記号を解釈できない（ブロックスカラー > を使う）")
     if value in ("~", "null", "Null", "NULL"):
         return ""
