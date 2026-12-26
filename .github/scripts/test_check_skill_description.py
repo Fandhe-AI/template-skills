@@ -87,6 +87,14 @@ class CheckText(unittest.TestCase):
         self.assert_ng(skill("description: >\n  a\n # b"), "字下げが浅い")
         self.assert_ng(skill("description: >\n  a\n# b\n  c"), "コメント行")
 
+    def test_non_string(self):
+        for value in ("true", "False", "yes", "off", "123", "-1", "1.5", "1e3", "0x1f", ".inf", "1:30",
+                      "2026-12-26", "2026-12-26T10:00:00Z"):
+            self.assert_ng(skill(f"description: {value}"), "文字列にならない")
+            self.assert_ok(skill(f'description: "{value}"'), len(value))
+        for value in ("123 件", "true story", "1.5.2", "2026-12-26 版の説明"):
+            self.assert_ok(skill(f"description: {value}"), len(value))
+
     def test_empty(self):
         for value in (">", ">\n", '""', "''", "~", "null", '"  "', ""):
             errors, _ = check.check_text(skill(f"description: {value}"), STRICT)

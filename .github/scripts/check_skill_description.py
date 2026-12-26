@@ -45,6 +45,14 @@ CONFIG_NAME = "skill-description-config.json"
 CONFIG_FIELDS = ("error_over", "warn_over", "required_keys", "optional_keys")
 KEY_RE = re.compile(r"([A-Za-z0-9_-]+):(?: (.*))?")
 BLOCK_RE = re.compile(r"[>|][+-]?")
+# クォートなしだと YAML が文字列以外（真偽値・数値・日時）に読み得る値
+NON_STRING_RE = re.compile(
+    r"(?i:true|false|yes|no|on|off)"
+    r"|[-+]?(?:0x[0-9a-fA-F_]+|0b[01_]+|0o[0-7_]+|\.(?i:inf|nan))"
+    r"|[-+]?(?:\d[\d_]*(?:\.[\d_]*)?|\.\d[\d_]*)(?:[eE][-+]?\d+)?"
+    r"|[-+]?\d[\d_]*(?::[0-5]?\d)+(?:\.[\d_]*)?"
+    r"|\d{4}-\d\d?-\d\d?(?:(?:[Tt]|[ \t]+)\d.*)?"
+)
 
 
 class Unreadable(Exception):
@@ -134,6 +142,8 @@ def parse_one_line(value):
         raise Unreadable("description の先頭の記号を解釈できない（ブロックスカラー > を使う）")
     if value in ("~", "null", "Null", "NULL"):
         return ""
+    if NON_STRING_RE.fullmatch(value):
+        raise Unreadable("description が YAML で文字列にならない（クォートするか > を使う）")
     return value
 
 

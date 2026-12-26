@@ -22,7 +22,8 @@ skills/                               -- スキル本体（各ディレクトリ
   scripts/
     check-skill-structure.sh          -- スキル構造検証（frontmatter・name 一致・symlink・lock の JSON）
     check-tool-neutral.sh             -- 6 ツール中立の静的検査（検出語・sandbox 節・cwd 相対の同梱スクリプトパス。--strict で違反があれば exit 1）
-    test_*.py                         -- 上の 2 本の回帰テスト（unittest。tool-neutral は SKILL_DIR 正規形のフェンスも実行）
+    check_skill_description.py        -- description の上限と frontmatter の検査（設定は skill-description-config.json）
+    test_*.py                         -- 上の 3 本の回帰テスト（unittest。tool-neutral は SKILL_DIR 正規形のフェンスも実行）
   tool-neutral-exclude.txt            -- 静的検査から外すスキル名（既定は空）
 .claude/
   agents/

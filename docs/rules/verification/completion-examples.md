@@ -1,6 +1,6 @@
 # 完了宣言の例
 
-`.claude/rules/verification.md` から原文のまま移したもの。
+`.claude/rules/verification.md` から移したもの（参照先のパスはリポジトリのルートからの表記に直した）。
 
 証拠を明示して宣言する。例:
 
@@ -14,6 +14,6 @@
 
 ## 関連ルール
 
-- `./debugging.md` — 修正前の根本原因調査規約
-- `./security.md` — セキュリティ観点での完了条件
-- `./conventional-commits.md` — コミット前の品質確認
+- `.claude/rules/debugging.md` — 修正前の根本原因調査規約
+- `.claude/rules/security.md` — セキュリティ観点での完了条件
+- `.claude/rules/conventional-commits.md` — コミット前の品質確認
