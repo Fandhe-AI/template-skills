@@ -59,6 +59,7 @@ skills/                               -- スキル本体（各ディレクトリ
     context-budget.md                 -- context を増やさない予算規約（SKILL.md・CLAUDE.md・rules・MEMORY のサイズ）
     worktree.md                       -- worktree 運用規約
   skills/
+    decide-before-ask                 -- ../../.agents/skills/decide-before-ask への symlink
     dev-principles                    -- ../../.agents/skills/dev-principles への symlink
     manage-worktrees                  -- ../../.agents/skills/manage-worktrees への symlink
     sample-skill                      -- ../../skills/sample-skill への symlink
@@ -144,11 +145,12 @@ model 配分戦略と並列化は `docs/claude-md-details.md` を読む。
 |--------|------|
 | sample-skill | テンプレート同梱のサンプルスキル。新スキル作成時の雛形（利用時に置換する） |
 
-vendored スキル（`.agents/skills/`。上の件数に含めない）: manage-worktrees, dev-principles
+vendored スキル（`.agents/skills/`。上の件数に含めない）: manage-worktrees, dev-principles, decide-before-ask
 
 ## Conventions
 
 - 開発原則: 設計・実装・レビュー・デバッグで判断に迷ったら、`dev-principles` の索引から場面に合う原則を選び、`references/<群>.md` の該当節だけを読む（本書と rules の規約が優先）
+- 確認の前: ユーザーに質問・確認する前に `decide-before-ask` の手順で判定し、判断記録と判断軸で決まるものは決めて報告する（計画承認・安全上の確認・手順や規約が定める確認は省かない）
 
 ### Conventional Commits
 
